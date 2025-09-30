@@ -1,0 +1,44 @@
+@use "../../App.scss" as *;
+
+.search-content{
+    min-height: 100vh;
+    margin: clamp(12px, 2vw, 20px) 0;
+
+    .search-box {
+        > * {
+            margin-bottom: 24px;
+        }
+    }
+    .search-header {
+        padding: 48px;
+        padding: clamp(15px, 3vw, 40px);
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        gap: clamp(10px, 3vw, 20px);
+        background-color: $clr-gray-50;
+        border-radius: 8px;
+
+        .search-header-text {
+            h3 {
+                font-size: clamp(18px, 3vw, 32px);
+            }
+            p {
+                color: $clr-gray-400;
+            }
+        }
+    
+    }
+}
+
+.search-empty {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    h1 {
+        color: $clr-red-500;
+    }
+}

@@ -1,0 +1,76 @@
+@use "../../App.scss" as *;
+
+.product-item{
+    position: relative;
+    border-radius: 16px;
+    background-color: $clr-gray-50;
+    box-shadow: $clr-gray-200 0px 2px 5px -1px, $clr-black-100 0px 1px 3px -1px;
+    transition: $transition-ease;
+
+    &-img{
+        height: clamp(180px, 25vw, 260px);
+        padding-bottom: clamp(2px, 0.6vw, 6px);
+        overflow: hidden!important;
+        border-radius: 16px;
+    }
+
+    &-info{
+        padding: clamp(10px, 2vw, 15px);
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 5px;
+        font-family: $font-family-manrope;
+        font-size: clamp(14px, 3vw, 16px);
+        opacity: 0.8;
+
+        .info-l {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .product-title{
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-subtitle {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform:uppercase;
+            color: $clr-gray-400;
+        }
+
+        .price{
+            font-weight: 700;
+
+            .old-price{
+                text-decoration: line-through;
+                color: $clr-gray-400;
+            }
+            .new-price{
+                margin: 0 1rem;
+                font-weight: 600;
+                color: $clr-red-400;
+            }
+        }
+
+        .btn-add {
+            height: clamp(36px, 5vw, 45px);
+            width: clamp(36px, 5vw, 45px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    &:hover{
+        box-shadow: $clr-gray-400 0px 2px 5px -1px, $clr-black-200 0px 1px 20px -1px;
+    }
+}

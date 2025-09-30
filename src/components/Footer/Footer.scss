@@ -1,0 +1,88 @@
+@use "../../App.scss" as *;
+
+.footer{
+    .footer-content {
+        padding: clamp(12px, 3vw, 24px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: clamp(10px, 3vw, 20px);
+        font-size: clamp(14px, 3vw, 16px);
+        color: $clr-gray-400;
+
+        .social {
+            display: flex;
+            gap: clamp(8px, 3vw, 20px);
+
+            .btn-social {
+                color: $clr-gray-400;
+                font-size: clamp(14px, 3vw, 18px);
+
+                &:hover .fa-instagram {
+                    color: $clr-instagram;
+                }
+
+                &:hover .fa-pinterest {
+                    color: $clr-pinterest;
+                }
+
+                &:hover .fa-youtube {
+                    color: $clr-youtube;
+                }
+            }
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 2vw, 10px);
+
+            .switch {
+                position: relative;
+                width: clamp(30px, 10vw, 50px);
+                height: clamp(15px, 5vw, 25px);
+                display: inline-block;
+
+                input {
+                    width: 0;
+                    height: 0;
+                    opacity: 0;
+                }
+
+                .slider {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-color: $clr-gray-400;
+                    border-radius: 34px;
+                    transition: 0.3s;
+                    cursor: pointer;
+
+                    &::before {
+                        content: "";
+                        position: absolute;
+                        left: clamp(3px, 1vw, 4px);
+                        bottom: clamp(3px, 1vw, 4px);
+                        height: clamp(10px, 3vw, 17px);
+                        width: clamp(10px, 3vw, 17px);
+                        background-color: $clr-white;
+                        border-radius: 50%;
+                        transition: 0.3s;
+                    }
+                }
+
+                input:checked + .slider {
+                    background-color: $clr-orange-400;
+                }
+
+                input:checked + .slider::before {
+                    transform: translateX(clamp(16px, 5vw, 22px));
+                }
+            }
+        }
+        
+
+    }
+}

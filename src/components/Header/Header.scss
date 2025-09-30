@@ -1,0 +1,120 @@
+@use "../../App.scss" as *;
+
+.header{
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 0;
+    background-color: $clr-white;
+    border-bottom: 1px solid $clr-gray-50;
+    z-index: 1000;
+
+    &-container {
+        margin-bottom: clamp(6px, 1.2vw, 10px);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+
+        .btn-sidebar {
+            margin-top: 4px;
+            font-size: 18px;
+            
+            &:hover{
+                opacity: 0.9;
+            }
+        }
+
+        .logo-container {
+            margin: 0 clamp(6px, 2vw, 12px);
+            font-size: clamp(20px, 3vw, 28px); 
+        }
+
+        .icon-container {
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 2vw, 18px);
+        }
+    }
+}
+
+.search-container {
+    position: relative;
+    flex: 1 1 auto;
+    padding: clamp(6px, 2vw, 12px);
+    display: flex;
+    align-items: center;
+    background-color: $clr-white;
+    border: 1px solid $clr-black-300;
+    border-radius: 8px;
+    box-shadow: $clr-black-200 0px 4px 6px -1px, $clr-black-100 0px 2px 4px -1px;
+
+    .search-icon {
+         margin-right: 8px; 
+        font-size: clamp(16px, 3vw, 20px);
+        color: $clr-black-500;
+    }
+
+    .search-input {
+        width: 100%;
+        font-size: clamp(13px, 3vw, 15px);
+        caret-color: $clr-orange-400;
+
+        &::placeholder{
+            font-size: clamp(12.5px, 3vw, 14px);
+            font-family: $font-family-manrope;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    .clear-btn {
+        margin-left: 5px;
+        font-size: clamp(16px, 3vw, 20px);
+        color: $clr-black-500;
+
+        &:hover {
+            color: $clr-black-700;
+        }
+    }
+    
+
+    @media screen and (max-width: 768px) {
+        flex: 0 0 100%;
+        order: 2; 
+        margin-top: 20px;
+    }
+}
+
+.btn-cart {
+    position: relative;
+    font-size: clamp(18px, 3vw, 22px);
+
+    .cart-items-value{
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: clamp(18px, 2vw, 24px);
+        height: clamp(18px, 2vw, 24px);
+        padding: 0 0.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: clamp(12px, 3vw, 14px);
+        font-weight: 500;
+        background-color: $clr-orange-400;
+        color: $clr-white;
+        border-radius: 50%;
+
+    }
+
+    &:hover{
+        .cart-modal{
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+

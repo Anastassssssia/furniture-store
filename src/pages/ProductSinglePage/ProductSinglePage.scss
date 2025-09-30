@@ -1,0 +1,44 @@
+@use "../../App.scss" as *;
+
+.product-single{
+    margin: clamp(10px, 3vw, 24px) 0;
+    min-height: 100vh;
+
+    .product-single-content{
+        display: grid;
+        padding: clamp(8px, 2vw, 12px);
+
+        > .product-single-l,
+        > .product-single-r {
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        
+        .product-single-l {
+            position: relative;
+            .btn-back {
+                position: absolute;
+                top: 10px;
+                left: 15px;
+                background-color: rgba($clr-black-400, 0.4);;
+                color: $clr-white;
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+
+                &:hover {
+                    background-color: rgba($clr-black-400, 0.6);
+                }
+            }
+        }
+
+        .product-single-r{
+            margin-top: 2rem;
+        }
+
+        @media screen and (min-width: 768px){
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 4rem;
+        }
+    }
+}

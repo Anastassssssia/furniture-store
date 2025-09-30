@@ -1,0 +1,18 @@
+@use "../../App.scss" as *;
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  i {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: $clr-yellow-500;
+  }
+
+  .reviews-count {
+    margin-left: clamp(4px, 1vw, 6px);
+    font-size: clamp(12px, 3vw, 14px);
+    color: $clr-gray-400;
+  }
+}

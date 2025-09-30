@@ -1,0 +1,43 @@
+@use "../../App.scss" as *;
+
+.navbar{
+    padding-top: 12px;
+    padding-bottom: 12px;
+
+    .navbar-items {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 25px;
+        text-align: center;
+        font-family: $font-family-manrope;
+        font-size: 16px;
+        font-weight: 500;
+
+        .navbar-item {
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            
+            &::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                bottom: -2px;
+                width: 0;
+                height: 2px;
+                background-color: $clr-orange-400;
+                transition: width 0.3s ease;
+            }
+
+            &:hover::after {
+                width: 100%;
+            }
+        }
+    }
+
+    @media screen and (max-width: 992px){
+        display: none;
+    }
+}

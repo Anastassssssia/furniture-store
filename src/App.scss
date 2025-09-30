@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+// variables
+$clr-black: #000000;
+$clr-black-900: #000000eb;
+$clr-black-800: #000000cc;
+$clr-black-700: #000000a3;
+$clr-black-600: #0000007a;
+$clr-black-500: #0000005c;
+$clr-black-400: #0000003d;
+$clr-black-300: #00000029;
+$clr-black-200: #00000014;
+$clr-black-100: #0000000f;
+$clr-black-50: #0000000d;
+
+$clr-white: #ffffff;
+$clr-white-900: #FFFFFFeb;
+$clr-white-800: #FFFFFFcc;
+$clr-white-700: #FFFFFFa3;
+$clr-white-600: #FFFFFF7a;
+$clr-white-500: #FFFFFF5c;
+$clr-white-400: #FFFFFF3d;
+$clr-white-300: #FFFFFF29;
+$clr-white-200: #FFFFFF14;
+$clr-white-100: #ffffff0f;
+$clr-white-50: #ffffff0d;
+
+
+$clr-orange-alpha-900: #E3964Aeb;
+$clr-orange-alpha-800: #E3964Acc;
+$clr-orange-alpha-700: #E3964Aa3;
+$clr-orange-alpha-600: #E3964A7a;
+$clr-orange-alpha-500: #E3964A5c;
+$clr-orange-alpha-400: #E3964A3d;
+$clr-orange-alpha-300: #E3964A29;
+$clr-orange-alpha-200: #E3964A14;
+$clr-orange-alpha-100: #E3964A0f;
+$clr-orange-alpha-50: #E3964A0d;
+
+
+$clr-gray-900: #1A1A1A;
+$clr-gray-800: #333333;
+$clr-gray-700: #4D4D4D;
+$clr-gray-600: #666666;
+$clr-gray-500: #808080;
+$clr-gray-400: #969696;
+$clr-gray-300: #ADADAD;
+$clr-gray-200: #C4C4C4;
+$clr-gray-100: #DBDBDB;
+$clr-gray-50: #F2F2F2;
+
+$clr-orange-900: #2C1A07;
+$clr-orange-800: #58330E;
+$clr-orange-700: #844D15;
+$clr-orange-600: #B0661C;
+$clr-orange-500: #DD8022;
+$clr-orange-400: #E3964A;
+$clr-orange-300: #E9AD72;
+$clr-orange-200: #EFC49A;
+$clr-orange-100: #F8E5D3;
+$clr-orange-50: #FCF2E9;
+
+$clr-red-900: #2C0707;
+$clr-red-800: #580E0E;
+$clr-red-700: #841515;
+$clr-red-600: #B01C1C;
+$clr-red-500: #DD2222;
+$clr-red-400: #E34A4A;
+$clr-red-300: #E97272;
+$clr-red-200: #EF9A9A;
+$clr-red-100: #F5C2C2;
+$clr-red-50: #FCE9E9;
+
+$clr-yellow-900: #332600;
+$clr-yellow-800: #664D00;
+$clr-yellow-700: #997300;
+$clr-yellow-600: #CC9900;
+$clr-yellow-500: #FFBF00;
+$clr-yellow-400: #FFCB2E;
+$clr-yellow-300: #FFD65C;
+$clr-yellow-200: #FFE28A;
+$clr-yellow-100: #FFEDB8;
+$clr-yellow-50: #FFF9E5;
+
+$clr-instagram: #DF2060;
+$clr-youtube: #FF0000;
+$clr-pinterest: #C4081E;
+
+$font-family-manrope: 'Manrope', sans-serif;
+$font-family-poppins: 'Poppins', sans-serif;
+$transition-ease: all 300ms ease-in-out;
+
+// global styles & resets
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+* {
+  &::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  &::-webkit-scrollbar-track {
+    box-shadow: inset 0 0 6px $clr-black-500;
+    // box-shadow: inset 0 0 6px $clr-orange-alpha-900;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background-color: $clr-orange-300;
+    outline: 1px solid $clr-orange-alpha-200;
+
+  }
+}
+html {
+  font-size: 10px;
+}
+body {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.6;
+  font-family: $font-family-poppins;
+  color: $clr-black;
+}
+ul {
+  list-style-type: none;
+}
+a {
+  text-decoration: none;
+  color: unset;
+}
+img {
+  width: 100%;
+  display: block;
+}
+.img-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+button {
+  cursor: pointer;
+  outline: 0;
+  border: none;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 1.4rem;
+  transition: $transition-ease;
+}
+input, textarea, select {
+  outline: 0;
+  border: none;
+  resize: none;
+  font-family: inherit;
+  font-size: 1.4rem;
+}
+
+/* custom utility classes */
+.container{
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* buttons */
+.btn-back {
+  padding: clamp(6px, 1vw, 10px);
+  font-size: clamp(16px, 3vw, 20px);
+  background: $clr-black-100;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: $clr-black-500;
+    color: $clr-white;
+  }
+}
+
+.btn-add {
+  padding: clamp(7px, 4vw, 15px);
+  font-size: clamp(14px, 3vw, 16px);
+  background-color: $clr-orange-alpha-400;
+  color: $clr-orange-400;
+  opacity: 0.9;
+  border-radius: 8px;
+
+  &:hover {
+    background-color: $clr-orange-400;
+    color: $clr-white;
+  }
+
+  &-disabled {
+    background: $clr-black-100;
+    color: $clr-gray-200;
+
+    &:hover {
+      background: $clr-black-100;
+      color: $clr-gray-200;
+    }
+  }
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 15px);
+
+  .btn-qty{
+      width: clamp(35px, 5vw, 45px);
+      height: 40px;
+      height: clamp(35px, 5vw, 45px);
+      background-color: $clr-black-50;
+      border: 1px solid $clr-black-100;
+      border-radius: 3px;
+      font-size: clamp(12px, 3vw, 14px);
+
+      &:hover {
+        background-color: $clr-black-200;
+        box-shadow: $clr-gray-50 1px 1px 2px 1px, $clr-black-50 0px 1px 1px 1px;
+      }
+
+      &-disabled {
+        color: $clr-gray-100;
+        cursor: not-allowed;
+        box-shadow: none;
+        
+        &:hover {
+          background: $clr-black-50;
+          box-shadow: none;
+        }
+      }
+  }
+
+  .qty-value{
+      width: clamp(40px, 5vw, 50px);
+      height: clamp(35px, 5vw, 45px);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: clamp(14px, 3vw, 16px);
+      border: 1px solid $clr-black-300;
+      border-radius: 8px;
+
+  }
+
+  .qty-error {
+    color: $clr-gray-200;
+  }
+}
+
+
+/* logo */
+.logo-box {
+  position: relative;
+  padding-left: 6px;
+  font-weight: 700;
+  background: transparent;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background: $clr-orange-400;
+    border-bottom-left-radius: 50px;
+    border-top-right-radius: 50px;
+  }
+
+  &::before {
+    width: clamp(3px, 0.6vw, 5px);
+    height: 70%;
+    left: 0;
+    bottom: 0;
+  }
+
+  &::after {
+    width: 60%;
+    height: clamp(3px, 0.6vw, 5px);
+    left: 0;
+    bottom: 0;
+  }
+}
+
+
+.line-x {
+  width: 100%;
+  height: 0.5px;
+  background-color: $clr-gray-100;
+}

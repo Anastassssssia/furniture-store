@@ -1,0 +1,101 @@
+@use "../../App.scss" as *;
+
+.cart-modal {
+    position: absolute;
+    right: -10px;
+    top: calc(100% + 10px);
+    width: clamp(260px, 60vw, 360px);
+    max-height: clamp(300px, 60vh, 460px); 
+    padding: clamp(1.2rem, 2vw, 1.8rem);
+    background-color: $clr-white;
+    border: 1px solid $clr-black-200;
+    box-shadow: $clr-gray-600 0px 7px 29px 0px;
+    visibility: hidden;
+    opacity: 0;
+    transition: $transition-ease;
+    z-index: 99;
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar {
+        width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+        box-shadow: inset 0 0 6px $clr-black-200;
+    }
+    
+    &::after {
+        position: absolute;
+        right: clamp(6px, 2vw, 8px);
+        top: -13px;
+        content: "";
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 13px solid $clr-white;
+    }
+
+    &-title {
+        margin-bottom: clamp(5px, 1vw, 10px);
+        font-size: 14px;
+        color: $clr-gray-500;
+    }
+
+    &-list {
+        .cart-modal-item {
+            padding: clamp(10px, 2vw, 15px) 0;
+            display: grid; 
+            grid-template-columns: clamp(60px, 25%, 74px) auto;
+            column-gap: clamp(8px, 1.5vw, 12px);
+            align-items: center;
+            border-bottom: 1px solid $clr-black-300;
+            
+            &-img {
+                width: clamp(60px, 18%, 70px);
+                height: clamp(50px, 10vw, 60px);
+                border-radius: 8px;
+                overflow: hidden;
+            }
+            &-text {
+                font-family: $font-family-manrope;
+                font-size: clamp(12px, 3vw, 14px);
+                font-weight: 700;
+                line-height: 1.75;
+            }
+        }
+
+        .btn-shop {
+            width: 100%;
+            margin-top: clamp(10px, 3vw, 15px);
+            padding: clamp(10px, 3vw, 12px);
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.5;
+            background-color: $clr-orange-alpha-400;
+            color: $clr-orange-400;
+            border-radius: 8px;
+
+            &:hover {
+                background-color: $clr-orange-400;
+                color: $clr-white;
+            }
+        }
+    }
+
+    &-empty {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        
+        img {
+            width: clamp(70px, 15vw, 90px);
+            margin-top: clamp(1.5rem, 4vw, 2rem);
+        }
+        h6 {
+            margin-top: clamp(1rem, 3vw, 1.6rem);
+            font-size: clamp(12px, 3vw, 14px);
+            font-weight: 400;
+            color: $clr-gray-600;
+        }
+    }
+}

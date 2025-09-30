@@ -1,0 +1,242 @@
+@use "../../App.scss" as *;
+
+.empty-cart {
+    min-height:  calc(100vh - 150px);;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    font-size: clamp(14px, 3vw, 16px);
+    text-align: center;
+
+    img {
+        width: clamp(80px, 12vw, 120px);
+        margin-bottom: clamp(0.8rem, 2vw, 1rem);
+    }
+
+    h4 {
+        font-weight: 500;
+        color: $clr-gray-500;
+    }
+
+    .btn-shopping{
+        margin-top: clamp(1rem, 3vw, 1.6rem);
+        padding: clamp(0.5rem, 1.5vw, 0.65rem) clamp(1.8rem, 4vw, 2.8rem);
+        background-color: $clr-orange-400;
+        color: $clr-white;
+        border: 1px solid $clr-orange-400;
+
+        &:hover{
+            background-color: $clr-orange-alpha-400;
+            color: $clr-orange-400;
+        }
+    }
+}
+
+.cart{
+    margin: clamp(12px, 2vw, 20px) 0;
+    min-height: 100vh;
+
+
+    .cart-content {
+        padding: clamp(8px, 2vw, 12px);
+        display: grid;
+        row-gap: clamp(1rem, 4vw, 2rem);
+        
+        @media screen and (min-width: 768px){
+            grid-template-columns: 2fr 1fr;
+            column-gap: 4rem;
+        }
+    }
+
+    .cart-header {
+        margin-bottom: clamp(16px, 3vw, 24px);
+        padding: clamp(10px, 3vw, 15px);
+        display: flex;
+        align-items: center;
+        gap: clamp(10px, 3vw, 20px);
+        background-color: $clr-gray-50;
+        border-radius: 8px;
+
+        h3 {
+            font-size: clamp(18px, 3vw, 24px);
+        }
+    }
+
+    .cart-list {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(12px, 3vw, 20px); 
+        overflow-y: auto;
+
+        .cart-item {
+            position: relative;
+            padding: clamp(5px, 2vw, 15px);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: clamp(8px, 3vw, 24px);
+            border: 1px solid $clr-black-300;
+            border-radius: 8px;
+
+            .cart-img {
+                width: clamp(80px, 15vw, 180px);
+                height: clamp(80px, 10vw, 130px);
+                overflow: hidden;
+                border-radius: 8px;
+
+                @media (max-width: 400px) {
+                    width: 100%;
+                    height: clamp(140px, 25vw, 200px);
+                }
+            }
+
+            .cart-info {
+                flex: 1;
+                width: 100%;
+                font-family: $font-family-manrope;
+                font-size: clamp(14px, 3vw, 16px);
+
+                > *:not(:last-child) {
+                    margin-bottom: clamp(12px, 3vw, 25px);
+                }
+
+                &-header {
+                    padding-right: clamp(28px, 5vw, 40px);
+                    
+
+                    h4 {
+                        word-wrap: break-word;
+                        max-width: 100%;
+                    }
+
+                    @media (max-width: 400px) {
+                        padding: 0;
+                    }
+                }
+
+                .btn-qty{
+                    width: clamp(30px, 5vw, 40px);
+                    height: clamp(30px, 5vw, 40px);
+                }
+
+                .qty-value{
+                    width: clamp(35px, 5vw, 45px);
+                    height: clamp(30px, 5vw, 40px);
+
+                }
+                .cart-price {
+                    font-weight: 600;
+                }
+
+                @media (max-width: 400px) {
+                    padding: clamp(10px, 2vw, 15px);  
+                    padding-top: 0;
+                }
+            }
+
+            .btn-delete {
+                position: absolute;
+                right: clamp(8px, 2vw, 15px);
+                top: clamp(8px, 2vw, 15px);
+                font-size: clamp(16px, 3vw, 20px);
+                z-index: 2;
+
+                &:hover {
+                    color: $clr-red-500;
+                }
+
+                @media (max-width: 400px) {
+                    padding: 1px 3px;
+                    background-color: rgba($clr-black-400, 0.4);;
+                    color: $clr-white;  
+                    backdrop-filter: blur(6px);
+                    -webkit-backdrop-filter: blur(6px);
+                }
+            }
+
+            @media (max-width: 400px) {
+               padding: 0;   
+            }
+        }
+    }
+
+    .clear-container {
+        margin-right: clamp(8px, 2vw, 15px);
+        display: flex;
+        justify-content: end;
+
+        .btn-clean {
+            padding: clamp(10px, 2vw, 12px) clamp(12px, 3vw, 15px);
+            display: flex;
+            align-items: center;
+            gap: clamp(5px, 1.5vw, 7px);
+            font-size: clamp(12px, 3vw, 16px);
+            font-weight: 600;
+            background-color: $clr-black;
+            color: $clr-white;
+            border-radius: 8px;
+
+            &:hover {
+                background-color: $clr-red-500;
+            }
+        }
+    }
+
+    .cart-summary {
+        > *:not(:last-child) {
+            margin-bottom: clamp(10px, 2vw, 15px);
+        }
+
+        &-header {
+            margin-bottom: clamp(16px, 3vw, 24px);
+            font-size: clamp(18px, 3vw, 24px);
+        }
+
+        h5 {
+            font-size: clamp(14px, 3vw, 16px);
+        }
+
+        .cart-row span {
+            font-size: clamp(14px, 3vw, 16px);
+            color: $clr-gray-400;
+        }
+
+        .btn-order {
+            width: 100%;
+            margin-top: clamp(14px, 3vw, 24px);
+            padding: clamp(10px, 2vw, 12px) clamp(12px, 3vw, 15px);
+            font-size: clamp(14px, 3vw, 18px);
+            font-weight: 600;
+            text-align: center;
+            background-color: $clr-orange-alpha-400;
+            color: $clr-orange-400;
+            opacity: 0.9;
+            border-radius: 8px;
+
+            &:hover {
+                background-color: $clr-orange-400;
+                color: $clr-white;
+            }
+        }
+
+        @media (min-width: 769px) {
+            position: sticky;
+            top:  200px;
+            align-self: start;
+            z-index: 2;
+        }
+
+        @media (min-width: 768px) and (max-width: 991px) {
+            top: 130px;
+        }
+    }
+
+    .cart-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: clamp(8px, 2vw, 10px);
+    }
+}

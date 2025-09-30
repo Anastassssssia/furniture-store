@@ -1,0 +1,25 @@
+@use "../../App.scss" as *;
+
+.cat-products{
+    min-height: 100vh;
+    margin: clamp(12px, 2vw, 20px) 0;
+
+    .cat-products-content {
+        > * {
+            margin-bottom: clamp(16px, 3vw, 24px);
+        }
+
+        .cat-products-header {
+            padding: clamp(15px, 3vw, 40px);
+            display: flex;
+            align-items: center;
+            gap: clamp(10px, 3vw, 20px);
+            background-color: $clr-gray-50;
+            border-radius: 8px;
+            
+            h3 {
+                font-size: clamp(18px, 3vw, 32px);
+            }
+        }
+    }
+}

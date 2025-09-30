@@ -1,0 +1,285 @@
+@use "../../App.scss" as *;
+
+.product-details {
+    > *:not(:last-child) {
+        margin-bottom: clamp(16px, 4vw, 32px);
+    }
+
+    .product-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        font-family: $font-family-manrope;
+        font-size: clamp(16px, 3vw, 24px);
+        font-weight: 600;
+
+        .title {
+            padding-bottom: 0.6rem;
+        }
+
+        .price {
+            .old-price {
+                text-decoration: line-through;
+            }
+        }
+    }
+
+    .product-buy {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+
+        .qty {
+            gap: clamp(6px, 2vw, 10px);
+        }
+        .btn-add {
+            height: clamp(40px, 5vw, 50px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+
+            .btn-text {
+                @media screen and (max-width: 400px) {
+                    display: none;
+                }
+            }
+        }
+        
+    }
+
+    .product-delivery {
+        font-size: 14px;
+
+        .delivery-city {
+            margin-bottom: clamp(10px, 2vw, 15px);
+            display: flex;
+            align-items: center;
+            gap: clamp(6px, 1.5vw, 10px);
+        
+
+            .city-select {
+                padding: clamp(4px, 0.8vw, 6px) clamp(8px, 1.5vw, 10px);
+                font-size: clamp(13px, 3vw, 14px);
+                border: 1px solid $clr-gray-200;
+                border-radius: 8px;
+            }
+        }
+
+        .delivery-price {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: clamp(12px, 2vw, 16px);
+            color: $clr-black-900;
+
+            thead th {
+                background-color: $clr-gray-50;
+                border-left: 1px solid $clr-black-200;
+
+                &:first-child {
+                    border-left: none;
+                    border-top-left-radius: 8px;
+                    border-bottom-left-radius: 8px;
+                }
+
+                &:last-child {
+                    border-top-right-radius: 8px;
+                    border-bottom-right-radius: 8px;
+                }
+            }
+
+            tr {
+                border-bottom: 1px solid $clr-gray-100;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+            
+
+            th, td {
+                padding: clamp(10px, 1.5vw, 13px) clamp(12px, 2vw, 15px);
+                text-align: left;
+            }
+
+            .delivery-box {
+                display: flex;
+                align-items: center;
+                gap: clamp(6px, 1.5vw, 10px);
+
+                .img-delivery {
+                    width: clamp(20px, 2.5vw, 26px);
+                    height: clamp(20px, 2.5vw, 26px);
+                }
+            }
+        }
+    }
+}
+
+.product-info {
+    margin: clamp(12px, 2vw, 20px) 0;
+
+    .product-tabs {
+        margin-bottom: clamp(10px, 2vw, 15px);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+
+        .tab-item {
+            padding: clamp(6px, 1.5vw, 8px) clamp(12px, 2.5vw, 16px);
+            font-size: clamp(14px, 3vw, 16px);
+            font-weight: 600;
+            color: $clr-gray-400;
+            border-radius:8px;
+
+            &.active {
+                background-color: $clr-orange-400;
+                color: $clr-white;
+            }
+        }
+    }
+
+    .product-content {
+        font-size: 14px;
+        line-height: 1.9;
+
+        .product-specs {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: clamp(12px, 2vw, 16px);
+            color: $clr-black-900;
+
+            tr {
+                border-bottom: 1px solid $clr-gray-100;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+            }
+
+            td {
+                padding: clamp(8px, 2vw, 12px) clamp(6px, 1.5vw, 8px);
+            }
+        }
+
+        .product-reviews {
+            padding: clamp(8px, 2vw, 12px);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            column-gap: clamp(2rem, 4vw, 4rem);
+            row-gap: clamp(1rem, 4vw, 2rem);
+
+            &-ratings {
+                font-size: clamp(12px, 3vw, 14px);
+                color: $clr-gray-600;
+
+                i {
+                    font-size: clamp(10px, 3vw, 12px);
+                    color: $clr-yellow-500;
+                }
+
+                .rating {
+                    margin: clamp(4px, 1.2vw, 6px) 0;
+                    display: flex;
+                    align-items: center;                                
+                    gap: clamp(6px, 2vw, 10px);
+
+                    &-stars {
+                        width: clamp(35px, 5vw, 40px);
+                        font-weight: 600;
+                    }
+
+                    &-bar {
+                        flex: 1;
+                        height: clamp(8px, 1.2vw, 12px);
+                        background-color: $clr-gray-200;
+                        border-radius: 6px;
+                        overflow: hidden;
+
+                        &-fill {
+                            height: 100%;
+                            background-color: $clr-yellow-500;
+                        }
+                    }
+
+                    &-count {
+                        width: clamp(35px, 5vw, 40px);
+                        text-align: right;
+                        font-weight: 500;
+                        color: $clr-gray-700;
+                    }
+                }
+
+                .btn-comment {
+                    width: 100%;
+                    margin: clamp(10px, 2vw, 15px) 0;
+                    padding: clamp(8px, 2vw, 12px) clamp(10px, 3vw, 18px);
+                    font-size: clamp(14px, 3vw, 16px);
+                    color: $clr-orange-400;
+                    border: 1px solid $clr-orange-400;
+                    border-radius: 8px;
+                    box-shadow: $clr-orange-50 1px 2px 3px 1px, $clr-orange-alpha-50 0px 2px 1px 1px;
+
+                    &:hover {
+                        background-color: $clr-orange-alpha-300;
+                    }
+                }
+
+                @media (min-width: 769px) {
+                    position: sticky;
+                    top:  200px;
+                    align-self: start;
+                    z-index: 2;
+                }
+
+                @media (min-width: 768px) and (max-width: 991px) {
+                    top: 130px;
+                }
+            }
+
+            &-comments {
+                overflow-y: auto;
+                .comment {
+                    margin-bottom: clamp(15px, 3vw, 20px);
+                    padding: clamp(10px, 2vw, 15px);
+                    border: 1px solid $clr-gray-200;
+                    border-radius: 8px;
+                    box-shadow: $clr-gray-100 1px 2px 3px 1px, $clr-black-100 0px 2px 1px 1px;
+                
+                    > *:not(:last-child) {
+                        margin-bottom: 5px;
+                    }
+
+                    &-rating {
+                        display: flex;
+                        flex-wrap: wrap;
+                        justify-content: space-between;
+                        align-items: center;
+                        gap: clamp(6px, 2vw, 10px);
+
+                        > * {
+                            font-size: clamp(13px, 3vw, 15px);
+                            color: $clr-gray-700;
+                        }
+                    }
+
+                    &-text > * {
+                        font-size: 14px;  
+                    }
+                }
+            }
+
+            @media (max-width: 1200px) {
+                grid-template-columns: 1.5fr 2fr;
+            }
+
+            @media (max-width: 768px) {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}

@@ -1,0 +1,20 @@
+.slider {
+    &-title {
+        font-size: clamp(20px, 4vw, 48px);
+        font-weight: 600;
+        text-align: center;
+        text-transform:none;
+        line-height: 1.5;
+    }
+
+    &-content{
+        overflow-y: hidden;
+        margin: clamp(16px, 4vw, 24px) 0;
+    }
+    &-item{
+        max-height: clamp(200px, 40vw, 350px);
+        overflow: hidden;
+        border-radius: clamp(8px, 2vw, 16px);
+    }
+}
+

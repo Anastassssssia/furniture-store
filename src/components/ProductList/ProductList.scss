@@ -1,0 +1,19 @@
+@use "../../App.scss" as *;
+
+.product-lists {
+    display: grid;
+    gap: clamp(15px, 2vw, 20px);
+
+    @media screen and (min-width: 576px) {
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 1.4rem; 
+    }
+
+    @media screen and (min-width: 768px) and (max-width: 992px) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    @media screen and (min-width: 993px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

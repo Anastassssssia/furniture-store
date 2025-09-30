@@ -1,0 +1,27 @@
+.cart-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: clamp(1rem, 3vw, 2rem);
+    text-align: center;
+    background-color: #000000a3;
+    border-radius: 3px;
+
+    &-icon {
+        margin-bottom: clamp(1rem, 2vw, 1.7rem);
+        
+        img {
+            width: clamp(35px, 5vw, 45px);
+            height: clamp(35px, 5vw, 45px);
+            margin-right: auto;
+            margin-left: auto;
+        }
+    }
+
+    &-text {
+        font-size: clamp(12px, 3vw, 14px);
+        font-weight: 500;
+        color: white;
+    } 
+}
